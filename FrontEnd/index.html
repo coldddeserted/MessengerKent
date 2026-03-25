@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kent Messenger - Log in or register">
+    <title>Kent — Messenger</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="login-screen">
+        <img id="main-logo" class="k-logo" src="imgg/logo4.png" alt="Kent Logo">
+        <a href="#" id="main-link" class="login-link login-passkey" onclick="openLogin(); return false;">
+            <strong>log in</strong> with passkey
+        </a>
+        <button id="main-btn" class="btn-registration" type="button" onclick="openRegister()">registration</button>
+    </main>
+
+    <!-- ===== Registration Modal ===== -->
+    <div id="reg-modal" class="modal-overlay">
+        <div class="modal-wrap">
+            <div class="modal-card">
+                <div class="modal-logo-wrap">
+                    <img class="modal-logo" src="imgg/logo4.png" alt="Kent Logo">
+                    <span class="modal-brand">Kent</span>
+                </div>
+                <div class="modal-field">
+                    <label class="modal-label" for="reg-username">Please create your username</label>
+                    <input class="modal-input" id="reg-username" type="text" placeholder="Please create your username"
+                        autocomplete="username" inputmode="latin" oninput="forceEnglish(this)">
+                </div>
+                <div class="modal-field">
+                    <label class="modal-label" for="reg-passkey">Please create your passkey</label>
+                    <input class="modal-input" id="reg-passkey" type="password" placeholder="Please create your passkey"
+                        autocomplete="new-password" inputmode="latin" oninput="forceEnglish(this)">
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-create" type="button">create</button>
+                </div>
+            </div>
+            <button class="modal-back" type="button" onclick="closeModal('reg-modal')">back</button>
+        </div>
+    </div>
+
+    <!-- ===== Login Modal ===== -->
+    <div id="login-modal" class="modal-overlay">
+        <div class="modal-wrap">
+            <div class="modal-card">
+                <div class="modal-logo-wrap">
+                    <img class="modal-logo" src="imgg/logo4.png" alt="Kent Logo">
+                    <span class="modal-brand">Kent</span>
+                </div>
+                <div class="modal-field">
+                    <label class="modal-label" for="login-username">Please enter your username</label>
+                    <input class="modal-input" id="login-username" type="text" placeholder="Please enter your username"
+                        autocomplete="username" inputmode="latin" oninput="forceEnglish(this)">
+                </div>
+                <div class="modal-field">
+                    <label class="modal-label" for="login-passkey">Please enter your passkey</label>
+                    <input class="modal-input" id="login-passkey" type="password"
+                        placeholder="Please enter your passkey" autocomplete="current-password" inputmode="latin"
+                        oninput="forceEnglish(this)">
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-create" type="button">log in</button>
+                </div>
+            </div>
+            <button class="modal-back" type="button" onclick="closeModal('login-modal')">back</button>
+        </div>
+    </div>
+
+    <script>
+        // Restrict input to standard English characters and standard symbols (ASCII)
+        function forceEnglish(input) {
+            input.value = input.value.replace(/[^\x20-\x7E]/g, '');
+        }
+
+        function hideBg() {
+            document.getElementById('main-logo').classList.add('bg-hidden');
+            document.getElementById('main-link').classList.add('bg-hidden');
+            document.getElementById('main-btn').classList.add('bg-hidden');
+        }
+        function showBg() {
+            document.getElementById('main-logo').classList.remove('bg-hidden');
+            document.getElementById('main-link').classList.remove('bg-hidden');
+            document.getElementById('main-btn').classList.remove('bg-hidden');
+        }
+        function openRegister() {
+            document.getElementById('reg-modal').classList.add('active');
+            hideBg();
+        }
+        function openLogin() {
+            document.getElementById('login-modal').classList.add('active');
+            hideBg();
+        }
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.add('closing');
+            showBg(); // Starts fading in the background
+
+            setTimeout(() => {
+                modal.classList.remove('active');
+                modal.classList.remove('closing');
+            }, 350);
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,460 @@
+/* ===== Reset & Base ===== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Hide main elements when modal is open */
+.bg-hidden {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 0.25s ease;
+}
+
+/* Smooth show transition for main elements */
+@keyframes slideUpFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.k-logo,
+.login-link,
+.btn-registration {
+  transition: opacity 0.25s ease;
+  animation: slideUpFadeIn 1.2s ease-out forwards;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+input {
+  user-select: auto;
+  -webkit-user-select: auto;
+}
+
+img {
+  -webkit-user-drag: none;
+  user-drag: none;
+  pointer-events: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* ===== Login Screen — fills entire viewport ===== */
+.login-screen {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  background-image: url('imgg/bg.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #0a0f0f;
+}
+
+/* ===== Logo =====
+   Figma: X:324  Y:205  W:302  H:310
+   left:   324/1280 = 25.313%
+   top:    205/720  = 28.472%
+   width:  302/1280 = 23.594%
+   height: 310/720  = 43.056%
+*/
+.k-logo {
+  position: absolute;
+  left: 25.313%;
+  top: 28.472%;
+  width: 23.594%;
+  height: 43.056%;
+  object-fit: contain;
+}
+
+/* ===== Login Link =====
+   Figma: X:625  Y:286  W:324  H:37  letter-spacing 5%
+   left:   625/1280 = 48.828%
+   top:    286/720  = 39.722%
+   width:  324/1280 = 25.313%
+   height:  37/720  = 5.139%
+   font-size: 32/1280 = 2.5vw
+*/
+.login-link {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: 'Inter', sans-serif;
+  font-size: 2.5vw;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.login-link strong {
+  font-weight: 700;
+}
+
+.login-passkey {
+  left: 48.828%;
+  top: 39.722%;
+  width: 25.313%;
+  height: 5.139%;
+}
+
+/* ===== Registration Button =====
+   Figma: X:658  Y:367  W:260  H:58
+   left:   658/1280 = 51.406%
+   top:    367/720  = 50.972%
+   width:  260/1280 = 20.313%
+   height:  58/720  = 8.056%
+*/
+.btn-registration {
+  position: absolute;
+  left: 51.406%;
+  top: 50.972%;
+  width: 20.313%;
+  height: 8.056%;
+  background: #ffffff;
+  color: #1a1a1a;
+  border-radius: 38px;
+  font-family: 'Inter', sans-serif;
+  font-size: 1.875vw;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== Modal Overlay ===== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: transparent;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+/* Wrapper: same width as card, stacks card + back button */
+.modal-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 600px;
+}
+
+@keyframes popUpUnfold {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(40px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal-overlay.active .modal-wrap {
+  animation: popUpUnfold 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes popDownFold {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.9) translateY(40px);
+  }
+}
+
+.modal-overlay.closing .modal-wrap {
+  animation: popDownFold 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 'back' button — bottom-left of card, on all screens */
+.modal-back {
+  display: block;
+  background: transparent;
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  padding: 10px 2px;
+  margin-top: 10px;
+  transition: opacity 0.2s;
+}
+
+.modal-back:hover {
+  opacity: 0.5;
+}
+
+/* ===== Modal Card ===== */
+.modal-card {
+  background: #ffffff;
+  border-radius: 28px;
+  width: 100%;
+  padding: 40px 40px 36px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+}
+
+/* Logo block inside modal */
+.modal-logo-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 36px;
+}
+
+.modal-logo {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  filter: brightness(0);
+}
+
+.modal-brand {
+  font-family: 'Inter', sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: #111111;
+  letter-spacing: 0.02em;
+  margin-top: 6px;
+}
+
+/* Input fields */
+.modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.modal-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #1a1a1a;
+  letter-spacing: 0.01em;
+}
+
+.modal-input {
+  width: 100%;
+  height: 48px;
+  background: #ebebeb;
+  border: none;
+  border-radius: 10px;
+  padding: 0 16px;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  color: #1a1a1a;
+  outline: none;
+  transition: background 0.2s;
+}
+
+.modal-input:focus {
+  background: #e0e0e0;
+}
+
+/* Actions row */
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.btn-create {
+  background: transparent;
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #1a1a1a;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  padding: 8px 4px;
+  transition: opacity 0.2s;
+}
+
+.btn-create:hover {
+  opacity: 0.6;
+}
+
+/* ===== Responsive — Mobile (402×874) ===== */
+
+@media (max-width: 768px) {
+
+  /* Logo: perfectly centered on mobile */
+  .k-logo {
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    top: 24.142%;
+    width: 60%;
+    height: 31.350%;
+    object-fit: contain;
+  }
+
+  /* Login link: centered under logo on mobile */
+  .login-passkey {
+    position: absolute;
+    left: 0;
+    top: 58.123%;
+    width: 100%;
+    height: auto;
+    font-size: 4.5vw;
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  /* Button: perfectly centered on mobile */
+  .btn-registration {
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    top: 68.878%;
+    width: 48.5%;
+    height: 5.263%;
+    font-size: 3.5vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ---- Mobile Modal ---- */
+
+  /* No dark overlay on mobile — background stays visible */
+  .modal-overlay {
+    background: transparent;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 20px 40px;
+    gap: 24px;
+  }
+
+  /* Tall white card */
+  .modal-card {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 32px;
+    padding: 40px 28px 36px;
+    flex: 0 0 auto;
+    box-shadow: none;
+  }
+
+  /* Bigger logo inside card */
+  .modal-logo {
+    width: 90px;
+    height: 90px;
+  }
+
+  .modal-brand {
+    font-size: 26px;
+  }
+
+  .modal-logo-wrap {
+    margin-bottom: 32px;
+  }
+
+  /* Hide labels — placeholder text does the job */
+  .modal-label {
+    display: none;
+  }
+
+  .modal-field {
+    margin-bottom: 16px;
+    gap: 0;
+  }
+
+  /* Inputs with visible placeholder */
+  .modal-input {
+    height: 52px;
+    font-size: 14px;
+    border-radius: 12px;
+    padding: 0 18px;
+    color: #888;
+  }
+
+  .modal-input::placeholder {
+    color: #999;
+    font-size: 13px;
+  }
+
+  /* 'create' / 'log in' button — centered, with underline */
+  .modal-actions {
+    justify-content: center;
+    margin-top: 24px;
+  }
+
+  .btn-create {
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    padding: 8px 32px;
+    border-bottom: 1.5px solid #1a1a1a;
+    border-radius: 0;
+  }
+
+  /* 'back' button — bottom-left, on the dark background */
+  .modal-back {
+    display: block;
+    background: transparent;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    padding: 8px 4px;
+    align-self: flex-start;
+    margin-left: 4px;
+  }
+}
