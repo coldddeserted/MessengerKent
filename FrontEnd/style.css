@@ -11,7 +11,7 @@
 .bg-hidden {
   opacity: 0 !important;
   pointer-events: none !important;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.25s ease !important;
 }
 
 /* Smooth show transition for main elements */
@@ -27,15 +27,27 @@
   }
 }
 
-.k-logo,
-.login-link,
-.btn-registration {
+@keyframes fadeInOnly {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+.k-logo {
   transition: opacity 0.25s ease;
   animation: slideUpFadeIn 1.2s ease-out forwards;
 }
 
-html,
-body {
+.btn-login,
+.btn-registration {
+  transition: opacity 0.25s ease, transform 0.3s ease, background 0.3s;
+}
+
+html, body {
   height: 100%;
   width: 100%;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -43,9 +55,9 @@ body {
   -moz-osx-font-smoothing: grayscale;
   overflow: hidden;
   overscroll-behavior: none;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
+  background-color: #000;
+  margin: 0;
+  padding: 0;
 }
 
 input {
@@ -76,11 +88,47 @@ button {
   height: 100%;
   position: relative;
   overflow: hidden;
-  background-image: url('imgg/bg.png');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  /* background-image: url('imgg/bg.png'); */
   background-color: #0a0f0f;
+}
+
+/* ===== Spline 3D Background ===== */
+.spline.k-logo {
+  position: absolute;
+  top: 28.472%;
+  left: 30.313%;
+  width: 302px;
+  height: 310px;
+  transform: translate(-30.313%, -28.472%);
+  z-index: 10;
+  pointer-events: none;
+}
+.spline-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  background-color: #000;
+  opacity: 1; /* Now stays visible while curtain handles reveal */
+}
+
+#load-curtain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #000;
+  z-index: 9999;
+  transition: opacity 0.4s ease; /* Faster reveal */
+  pointer-events: none;
+}
+
+spline-viewer {
+  background-color: #000 !important;
 }
 
 /* ===== Logo =====
@@ -92,66 +140,67 @@ button {
 */
 .k-logo {
   position: absolute;
-  left: 25.313%;
+  left: 30.313%;
   top: 28.472%;
   width: 23.594%;
   height: 43.056%;
   object-fit: contain;
+  z-index: 10;
 }
 
-/* ===== Login Link =====
-   Figma: X:625  Y:286  W:324  H:37  letter-spacing 5%
-   left:   625/1280 = 48.828%
-   top:    286/720  = 39.722%
-   width:  324/1280 = 25.313%
-   height:  37/720  = 5.139%
-   font-size: 32/1280 = 2.5vw
-*/
-.login-link {
+/* ===== Outline Action Buttons ===== */
+.outline-btn {
   position: absolute;
-  color: rgba(255, 255, 255, 0.9);
+  width: 16vw;
+  min-width: 220px;
+  /* Prevent shrinking too much */
+  height: 3.5vw;
+  min-height: 48px;
+  background: transparent;
+  color: #ffffff;
+  border: 1.5px solid #ffffff;
+  border-radius: 8px;
+  /* Slightly rounded per mockup */
   font-family: 'Inter', sans-serif;
-  font-size: 2.5vw;
+  font-size: clamp(15px, 1.25vw, 18px);
+  /* Keep readable size */
   font-weight: 300;
-  letter-spacing: 0.05em;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.login-link strong {
-  font-weight: 700;
-}
-
-.login-passkey {
-  left: 48.828%;
-  top: 39.722%;
-  width: 25.313%;
-  height: 5.139%;
-}
-
-/* ===== Registration Button =====
-   Figma: X:658  Y:367  W:260  H:58
-   left:   658/1280 = 51.406%
-   top:    367/720  = 50.972%
-   width:  260/1280 = 20.313%
-   height:  58/720  = 8.056%
-*/
-.btn-registration {
-  position: absolute;
-  left: 51.406%;
-  top: 50.972%;
-  width: 20.313%;
-  height: 8.056%;
-  background: #ffffff;
-  color: #1a1a1a;
-  border-radius: 38px;
-  font-family: 'Inter', sans-serif;
-  font-size: 1.875vw;
-  font-weight: 400;
   letter-spacing: 0.05em;
   display: flex;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* "Light Up" Effect on Hover / Focus */
+.outline-btn:hover,
+.outline-btn:focus-visible {
+  background: #ffffff;
+  color: #0a0f0f;
+  transform: translateY(-2px);
+  outline: none;
+}
+
+/* Extra pop on click */
+.outline-btn:active {
+  transform: translateY(1px);
+  background: rgba(255, 255, 255, 0.8);
+  color: #0a0f0f;
+}
+
+.btn-login {
+  left: 53.828%;
+  /* Shifted right by 5% */
+  top: 41%;
+  /* Lowered slightly for better balance */
+}
+
+.btn-registration {
+  left: 53.828%;
+  top: 52%;
+  /* Reduced gap from login button (was 54.5%) */
 }
 
 /* ===== Modal Overlay ===== */
@@ -172,7 +221,8 @@ button {
   flex-direction: column;
   align-items: flex-start;
   width: 100%;
-  max-width: 600px;
+  max-width: 680px;
+  /* Increased horizontal width */
 }
 
 @keyframes popUpUnfold {
@@ -192,7 +242,7 @@ button {
 }
 
 .modal-overlay.active .modal-wrap {
-  animation: popUpUnfold 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: popUpUnfold 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
 }
 
 @keyframes popDownFold {
@@ -217,13 +267,14 @@ button {
   background: transparent;
   border: none;
   font-family: 'Inter', sans-serif;
-  font-size: 16px;
+  font-size: 18px;
+  /* Slightly larger text */
   font-weight: 400;
   color: rgba(255, 255, 255, 0.7);
   letter-spacing: 0.03em;
   cursor: pointer;
   padding: 10px 2px;
-  margin-top: 10px;
+  margin-top: 14px;
   transition: opacity 0.2s;
 }
 
@@ -234,12 +285,16 @@ button {
 /* ===== Modal Card ===== */
 .modal-card {
   background: #ffffff;
-  border-radius: 28px;
+  border-radius: 32px;
   width: 100%;
-  padding: 40px 40px 36px;
+  padding: 36px 56px 48px;
+  /* Reduced top padding to lift logo */
   display: flex;
   flex-direction: column;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+  min-height: 550px;
+  /* Increased height to give content more room as it was pushed down */
+  position: relative;
 }
 
 /* Logo block inside modal */
@@ -251,32 +306,32 @@ button {
 }
 
 .modal-logo {
-  width: 72px;
-  height: 72px;
+  width: 88px;
+  height: 88px;
   object-fit: contain;
   filter: brightness(0);
 }
 
 .modal-brand {
   font-family: 'Inter', sans-serif;
-  font-size: 22px;
+  font-size: 26px;
   font-weight: 400;
   color: #111111;
   letter-spacing: 0.02em;
-  margin-top: 6px;
+  margin-top: 8px;
 }
 
 /* Input fields */
 .modal-field {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-bottom: 20px;
+  gap: 12px;
+  margin-bottom: 24px;
 }
 
 .modal-label {
   font-family: 'Inter', sans-serif;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 400;
   color: #1a1a1a;
   letter-spacing: 0.01em;
@@ -284,13 +339,13 @@ button {
 
 .modal-input {
   width: 100%;
-  height: 48px;
+  height: 56px;
   background: #ebebeb;
   border: none;
-  border-radius: 10px;
-  padding: 0 16px;
+  border-radius: 12px;
+  padding: 0 18px;
   font-family: 'Inter', sans-serif;
-  font-size: 15px;
+  font-size: 17px;
   color: #1a1a1a;
   outline: none;
   transition: background 0.2s;
@@ -300,18 +355,21 @@ button {
   background: #e0e0e0;
 }
 
-/* Actions row */
+/* Actions row — Fixed at bottom of the card for consistency */
 .modal-actions {
+  position: absolute;
+  bottom: 40px;
+  right: 56px;
   display: flex;
   justify-content: flex-end;
-  margin-top: 8px;
+  z-index: 20;
 }
 
 .btn-create {
   background: transparent;
   border: none;
   font-family: 'Inter', sans-serif;
-  font-size: 16px;
+  font-size: 20px;
   font-weight: 400;
   color: #1a1a1a;
   letter-spacing: 0.05em;
@@ -324,137 +382,504 @@ button {
   opacity: 0.6;
 }
 
-/* ===== Responsive — Mobile (402×874) ===== */
+/* ===== Multi-step Registration Fade Animation ===== */
+.registration-step {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease, visibility 0.5s;
+  position: absolute;
+  /* Stacked relative to modal-card */
+  top: 185px;
+  /* Pushed down to increase space below logo/Kent branding */
+  left: 48px;
+  right: 48px;
+  pointer-events: none;
+}
 
-@media (max-width: 768px) {
+.registration-step.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
 
-  /* Logo: perfectly centered on mobile */
+/* Ensure Logo block is fixed at top */
+.modal-logo-wrap {
+  z-index: 2;
+}
+
+/* Progress Bar */
+.progress-container {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  margin-top: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: #ffffff;
+  border-radius: 10px;
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Custom Checkbox */
+.checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+.custom-checkbox {
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid #1a1a1a;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.checkbox-field input:checked+.custom-checkbox {
+  background: #1a1a1a;
+}
+
+.checkbox-field input:checked+.custom-checkbox::after {
+  content: "✓";
+  color: #fff;
+  font-size: 16px;
+}
+
+.checkbox-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  color: #1a1a1a;
+  user-select: none;
+}
+
+/* Phone Verification Step */
+.phone-display {
+  font-family: 'Inter', sans-serif;
+  font-size: 42px;
+  font-weight: 400;
+  text-align: center;
+  margin-bottom: 8px;
+  color: #111;
+  letter-spacing: 0.05em;
+}
+
+.verification-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  color: #888;
+  text-align: center;
+  margin-bottom: 32px;
+  line-height: 1.4;
+  max-width: 300px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Hidden by default buttons */
+.btn-hidden {
+  display: none !important;
+}
+
+.btn-visible {
+  display: block !important;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Custom Country Select */
+.country-select-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.country-trigger {
+  width: 100%;
+  height: 56px;
+  background: #ebebeb;
+  border-radius: 12px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.country-trigger:hover {
+  background: #e5e5e5;
+}
+
+.country-trigger .selected-val {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 17px;
+  color: #1a1a1a;
+}
+
+.country-trigger .arrow {
+  font-size: 12px;
+  opacity: 0.5;
+  transition: transform 0.3s;
+}
+
+.country-trigger.open .arrow {
+  transform: rotate(180deg);
+}
+
+.country-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 100%;
+  max-height: 240px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  overflow-y: auto;
+  z-index: 1000;
+  display: none;
+  border: 1px solid #f0f0f0;
+}
+
+.country-dropdown.show {
+  display: block;
+}
+
+.country-item {
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.country-item:hover {
+  background: #f7f7f7;
+}
+
+.country-item-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  color: #111;
+}
+
+.country-item-code {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  color: #888;
+}
+
+.country-flag {
+  width: 24px;
+  height: 18px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+/* Hide labels in Step 2 like in mockup */
+#reg-step-2 .modal-label {
+  display: block;
+  /* Keeping for accessibility/structure but user mockup shows them as field headers */
+  margin-bottom: 8px;
+}
+
+/* ===== Responsive Scaling ===== */
+
+/* --- Ultra-wide adjustments --- */
+@media (max-width: 1440px) {
+  .modal-wrap {
+    max-width: 620px;
+  }
+}
+
+/* --- iPads & Large Tablets (Landscape & Portrait) --- */
+@media (max-width: 1024px) {
+  .modal-wrap {
+    max-width: 580px;
+  }
+
+  .login-screen {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 100vh !important;
+    padding-top: 40px !important;
+  }
+
+  /* Main screen logo: smaller and centered */
   .k-logo {
-    position: absolute;
-    left: 0;
-    right: 0;
-    margin: 0 auto;
-    top: 24.142%;
-    width: 60%;
-    height: 31.350%;
-    object-fit: contain;
+    position: static !important;
+    width: 380px !important;
+    height: auto !important;
+    transform: none !important;
+    margin-bottom: 40px !important;
+    z-index: 10 !important;
   }
 
-  /* Login link: centered under logo on mobile */
-  .login-passkey {
-    position: absolute;
-    left: 0;
-    top: 58.123%;
-    width: 100%;
-    height: auto;
-    font-size: 4.5vw;
-    white-space: nowrap;
-    text-align: center;
+  /* Main screen buttons: centered below logo */
+  .outline-btn {
+    position: static !important;
+    width: 350px !important;
+    height: 56px !important;
+    font-size: 16px !important;
+    border-radius: 12px !important;
+    transform: none !important;
+    margin-bottom: 20px !important;
+    z-index: 10 !important;
   }
 
-  /* Button: perfectly centered on mobile */
+  /* Ensure hover also stays centered */
+  .outline-btn:hover {
+    transform: translateY(-2px) !important;
+  }
+
+  .btn-login {
+    top: auto !important;
+    left: auto !important;
+  }
+
   .btn-registration {
-    position: absolute;
-    left: 0;
-    right: 0;
-    margin: 0 auto;
-    top: 68.878%;
-    width: 48.5%;
-    height: 5.263%;
-    font-size: 3.5vw;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    top: auto !important;
+    left: auto !important;
+    margin-bottom: 0 !important;
   }
 
-  /* ---- Mobile Modal ---- */
+  /* Registration island */
+  .modal-card {
+    padding: 32px 48px 40px;
+    min-height: 520px;
+  }
 
-  /* No dark overlay on mobile — background stays visible */
+  .registration-step {
+    top: 170px;
+    left: 48px;
+    right: 48px;
+  }
+}
+
+/* --- Tablets & Narrow Desktop tabs --- */
+@media (max-width: 1270px) {
+  .modal-wrap {
+    max-width: 85%;
+  }
+
+  .login-screen {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 100vh !important;
+    padding-top: 40px !important;
+  }
+
+  /* Main screen logo: smaller and centered */
+  .k-logo {
+    position: static !important;
+    width: 380px !important;
+    height: auto !important;
+    transform: none !important;
+    margin-bottom: 40px !important;
+    z-index: 10 !important;
+  }
+
+  /* Main screen buttons: centered below logo */
+  .outline-btn {
+    position: static !important;
+    width: 350px !important;
+    height: 56px !important;
+    font-size: 16px !important;
+    border-radius: 12px !important;
+    transform: none !important;
+    margin-bottom: 20px !important;
+    z-index: 10 !important;
+  }
+
+  /* Ensure hover also stays centered */
+  .outline-btn:hover {
+    transform: translateY(-2px) !important;
+  }
+
+  .btn-login {
+    top: auto !important;
+    left: auto !important;
+  }
+
+  .btn-registration {
+    top: auto !important;
+    left: auto !important;
+    margin-bottom: 0 !important;
+  }
+}
+
+/* --- Mobile (Phones) --- */
+@media (max-width: 500px) {
+
+  /* Logo: perfectly centered and pushed slightly up */
+  .login-screen {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 100vh !important;
+    width: 100vw !important;
+    padding-top: 40px !important;
+  }
+
+  /* Force IDs to stay static during fade out */
+  #main-logo, #main-link, #main-btn {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    transition: opacity 0.25s ease !important;
+    z-index: 10 !important;
+    display: block !important;
+    margin: 0 auto 24px auto !important;
+  }
+
+  #main-logo {
+    width: 180px !important;
+    height: auto !important;
+    margin-bottom: 32px !important;
+  }
+
+  /* Buttons: smaller and centered */
+  .outline-btn {
+    width: 190px !important;
+    height: 44px !important;
+    font-size: 15px !important;
+    border-radius: 10px !important;
+    margin-bottom: 12px !important;
+  }
+
+  #main-btn {
+    margin-bottom: 0 !important;
+  }
+
+  /* Ensure hover stays static */
+  .outline-btn:hover {
+    transform: none !important;
+  }
+
+  .btn-login, .btn-registration {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+  }
+
+  /* Mobile registration island */
   .modal-overlay {
-    background: transparent;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 20px 20px 40px;
-    gap: 24px;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    padding: 16px;
   }
 
-  /* Tall white card */
   .modal-card {
     width: 100%;
-    max-width: 100%;
-    border-radius: 32px;
-    padding: 40px 28px 36px;
-    flex: 0 0 auto;
+    border-radius: 24px;
+    padding: 32px 24px;
+    min-height: 540px;
     box-shadow: none;
   }
 
-  /* Bigger logo inside card */
+  .modal-logo-wrap {
+    margin-bottom: 24px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .modal-logo, .modal-brand {
+    pointer-events: auto;
+  }
+
   .modal-logo {
-    width: 90px;
-    height: 90px;
+    width: 80px;
+    height: 80px;
   }
 
   .modal-brand {
-    font-size: 26px;
+    font-size: 24px;
   }
 
-  .modal-logo-wrap {
-    margin-bottom: 32px;
-  }
-
-  /* Hide labels — placeholder text does the job */
   .modal-label {
-    display: none;
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #1a1a1a;
+    font-weight: 500;
   }
 
   .modal-field {
-    margin-bottom: 16px;
-    gap: 0;
+    margin-bottom: 20px;
   }
 
-  /* Inputs with visible placeholder */
   .modal-input {
-    height: 52px;
-    font-size: 14px;
+    height: 56px;
+    font-size: 16px;
     border-radius: 12px;
-    padding: 0 18px;
-    color: #888;
   }
 
-  .modal-input::placeholder {
-    color: #999;
-    font-size: 13px;
-  }
-
-  /* 'create' / 'log in' button — centered, with underline */
+  /* Shared container for actions */
   .modal-actions {
+    display: flex;
     justify-content: center;
-    margin-top: 24px;
+    margin-top: 32px;
+    position: static;
+  }
+
+  /* Specific: Logo in center for login island */
+  #login-modal .modal-actions {
+    justify-content: center;
+    margin-top: 32px;
+  }
+
+  /* Specific: Next button in Bottom Right for registration island */
+  #reg-modal .modal-actions {
+    position: absolute;
+    bottom: 32px;
+    right: 24px;
+    display: flex;
+    justify-content: flex-end;
   }
 
   .btn-create {
     font-size: 18px;
-    font-weight: 400;
-    letter-spacing: 0.04em;
     padding: 8px 32px;
-    border-bottom: 1.5px solid #1a1a1a;
+    border-bottom: none;
     border-radius: 0;
   }
 
-  /* 'back' button — bottom-left, on the dark background */
   .modal-back {
-    display: block;
-    background: transparent;
-    border: none;
-    font-family: 'Inter', sans-serif;
     font-size: 16px;
-    font-weight: 400;
-    color: rgba(255, 255, 255, 0.7);
-    letter-spacing: 0.03em;
-    cursor: pointer;
-    padding: 8px 4px;
-    align-self: flex-start;
     margin-left: 4px;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .registration-step {
+    top: 185px;
+    left: 20px;
+    right: 20px;
+    z-index: 20;
+    pointer-events: auto;
   }
 }
