@@ -1,17 +1,14 @@
 package team.project.service;
 
 
-import team.project.dto.request.UserRequest;
-import team.project.dto.request.UserUpdateRequest;
-import team.project.dto.response.UserResponse;
 import team.project.entity.User;
 
 import java.util.List;
 
 public interface UserService {
-    void create(UserRequest request);
-    void delete(String username);
+    void create(User user);
+    void delete(User user);
     List<User> findAll();
-    UserResponse getUser(String username);
-    void update(UserUpdateRequest request, String username);
+    User getUserByUsername(String username);
+    void update(User user);
 }
