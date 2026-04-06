@@ -1,0 +1,3 @@
+team\project\dto\event\UserCreatedEvent.class
+team\project\dto\event\UserUpdatedEvent.class
+team\project\Main.class
