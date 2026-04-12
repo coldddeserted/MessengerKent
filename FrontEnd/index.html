@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#000000">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="description" content="Kent Messenger - Log in or register">
+    <title>Kent — Messenger</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=3.9">
+</head>
+
+<body>
+    <div id="load-curtain"></div>
+    <main class="login-screen">
+        <!-- Spline 3D Background -->
+        <script type="module" src="https://unpkg.com/@splinetool/viewer@1.12.72/build/spline-viewer.js"></script>
+        <spline-viewer class="spline-bg"
+            url="https://prod.spline.design/nF3JKxd7SWOREcbl/scene.splinecode"></spline-viewer>
+
+        <img id="main-logo" class="k-logo" src="imgg/logo4.png" alt="Kent Logo">
+        <button id="main-link" class="outline-btn btn-login" type="button" onclick="openLogin()">log in</button>
+        <button id="main-btn" class="outline-btn btn-registration" type="button"
+            onclick="openRegister()">registration</button>
+    </main>
+
+    <!-- ===== Registration Modal ===== -->
+    <div id="reg-modal" class="modal-overlay">
+        <div class="modal-wrap">
+            <div class="modal-card">
+                <div class="modal-logo-wrap">
+                    <img class="modal-logo" src="imgg/logo4.png" alt="Kent Logo">
+                    <span id="reg-brand-label" class="modal-brand">Kent</span>
+                </div>
+
+                <!-- Step 1: Username & Password -->
+                <div id="reg-step-1" class="registration-step active">
+                    <div class="modal-field">
+                        <label class="modal-label" for="reg-username">Please create your username</label>
+                        <input class="modal-input" id="reg-username" type="text"
+                            placeholder="Username" autocomplete="username" inputmode="latin"
+                            oninput="checkInput(1)">
+                    </div>
+                    <div class="modal-field">
+                        <label class="modal-label" for="reg-passkey">Please create your passkey</label>
+                        <input class="modal-input" id="reg-passkey" type="password"
+                            placeholder="Passkey" autocomplete="new-password" inputmode="latin"
+                            oninput="checkInput(1)">
+                    </div>
+                </div>
+
+                <!-- Step 2: Country & Phone Number -->
+                <div id="reg-step-2" class="registration-step">
+                    <div class="modal-field">
+                        <label class="modal-label">Country</label>
+                        <div class="country-select-wrap">
+                            <div class="country-trigger" onclick="toggleCountryDropdown()">
+                                <div class="selected-val" id="selected-country">
+                                    <span>Select Country</span>
+                                </div>
+                                <span class="arrow">▼</span>
+                            </div>
+                            <div id="country-dropdown" class="country-dropdown">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-field">
+                        <label class="modal-label" for="reg-phone">Your phone number</label>
+                        <input class="modal-input" id="reg-phone" type="tel" placeholder="+ 000 000 0000"
+                            oninput="checkInput(2)">
+                    </div>
+                    <label class="checkbox-field">
+                        <input type="checkbox" id="signed-in" hidden>
+                        <div class="custom-checkbox"></div>
+                        <span class="checkbox-label">Keep me signed in</span>
+                    </label>
+                </div>
+
+                <!-- Step 3: SMS Verification -->
+                <div id="reg-step-3" class="registration-step">
+                    <div class="phone-display" id="display-phone">+32 434 329 3292</div>
+                    <div class="verification-text">We've sent a code to your phone number. Please check your SMS.</div>
+                    <div class="modal-field">
+                        <input class="modal-input" id="reg-code" type="text" placeholder="Code" oninput="checkInput(3)">
+                    </div>
+                </div>
+
+                <!-- Unified Action Button for all steps -->
+                <div class="modal-actions">
+                    <button id="reg-main-btn" class="btn-create btn-hidden" type="button"
+                        onclick="handleMainAction()">Next</button>
+                </div>
+
+            </div>
+
+            <div class="progress-container">
+                <div id="reg-progress" class="progress-bar"></div>
+            </div>
+
+            <button class="modal-back" type="button" onclick="handleBack()">back</button>
+        </div>
+    </div>
+
+    <!-- ===== Login Modal ===== -->
+    <div id="login-modal" class="modal-overlay">
+        <div class="modal-wrap">
+            <div class="modal-card">
+                <div class="modal-logo-wrap">
+                    <img class="modal-logo" src="imgg/logo4.png" alt="Kent Logo">
+                    <span class="modal-brand">Kent</span>
+                </div>
+                <div class="modal-field">
+                    <label class="modal-label" for="login-username">Please enter your username</label>
+                    <input class="modal-input" id="login-username" type="text" placeholder="Username"
+                        autocomplete="username" inputmode="latin" oninput="forceEnglish(this)">
+                </div>
+                <div class="modal-field">
+                    <label class="modal-label" for="login-passkey">Please enter your passkey</label>
+                    <input class="modal-input" id="login-passkey" type="password"
+                        placeholder="Passkey" autocomplete="current-password" inputmode="latin"
+                        oninput="forceEnglish(this)">
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-create" type="button">log in</button>
+                </div>
+            </div>
+            <button class="modal-back" type="button" onclick="closeModal('login-modal')">back</button>
+        </div>
+    </div>
+
+    <script> //тут удалить если че можн 
+        function hideBg() {
+            document.getElementById('main-logo').classList.add('bg-hidden');
+            document.getElementById('main-link').classList.add('bg-hidden');
+            document.getElementById('main-btn').classList.add('bg-hidden');
+        }
+        function showBg() {
+            document.getElementById('main-logo').classList.remove('bg-hidden');
+            document.getElementById('main-link').classList.remove('bg-hidden');
+            document.getElementById('main-btn').classList.remove('bg-hidden');
+        }
+        function openRegister() {
+            document.getElementById('reg-modal').classList.add('active');
+            hideBg();
+        }
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const spline = document.querySelector('.spline-bg');
+                if (spline) spline.style.opacity = '1';
+                
+                // Pure black curtain fades out after spline is ready
+                const curtain = document.getElementById('load-curtain');
+                if (curtain) curtain.style.opacity = '0';
+            }, 600);
+        });
+
+        function openLogin() {
+            document.getElementById('login-modal').classList.add('active');
+            hideBg();
+        }
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.add('closing');
+            showBg(); // Starts fading in the background
+
+            setTimeout(() => {
+                modal.classList.remove('active');
+                modal.classList.remove('closing');
+                if (id === 'reg-modal') resetSteps();
+            }, 350);
+        }
+
+        let currentStep = 1;
+        let selectedCountry = null;
+
+        const countries = [
+            { name: "Poland", code: "+48", id: "pl" },
+            { name: "Afghanistan", code: "+93", id: "af" },
+            { name: "Albania", code: "+355", id: "al" },
+            { name: "Algeria", code: "+213", id: "dz" },
+            { name: "Andorra", code: "+376", id: "ad" },
+            { name: "Angola", code: "+244", id: "ao" },
+            { name: "Australia", code: "+61", id: "au" },
+            { name: "Belgium", code: "+32", id: "be" },
+            { name: "Brazil", code: "+55", id: "br" },
+            { name: "Canada", code: "+1", id: "ca" },
+            { name: "Finland", code: "+358", id: "fi" },
+            { name: "France", code: "+33", id: "fr" },
+            { name: "Germany", code: "+49", id: "de" },
+            { name: "Italy", code: "+39", id: "it" },
+            { name: "Kazakhstan", code: "+7", id: "kz" },
+            { name: "Netherlands", code: "+31", id: "nl" },
+            { name: "Norway", code: "+47", id: "no" },
+            { name: "Portugal", code: "+351", id: "pt" },
+            { name: "Spain", code: "+34", id: "es" },
+            { name: "Turkey", code: "+90", id: "tr" },
+            { name: "Ukraine", code: "+380", id: "ua" },
+            { name: "United Arab Emirates", code: "+971", id: "ae" },
+            { name: "United Kingdom", code: "+44", id: "gb" },
+            { name: "United States", code: "+1", id: "us" }
+        ];
+
+        function initCountries() {
+            const dropdown = document.getElementById('country-dropdown');
+            if (!dropdown) return;
+            dropdown.innerHTML = countries.map(c => `
+                <div class="country-item" onclick="selectCountry('${c.id}')">
+                    <div class="country-item-info">
+                        <img src="https://flagcdn.com/w40/${c.id}.png" class="country-flag">
+                        <span>${c.name}</span>
+                    </div>
+                    <span class="country-item-code">${c.code}</span>
+                </div>
+            `).join('');
+        }
+
+        setTimeout(initCountries, 100);
+
+        function toggleCountryDropdown() {
+            const dropdown = document.getElementById('country-dropdown');
+            const trigger = document.querySelector('.country-trigger');
+            dropdown.classList.toggle('show');
+            trigger.classList.toggle('open');
+        }
+
+        function selectCountry(id) {
+            const c = countries.find(item => item.id === id);
+            selectedCountry = c;
+
+            const selectedBox = document.getElementById('selected-country');
+            selectedBox.innerHTML = `
+                <img src="https://flagcdn.com/w40/${c.id}.png" class="country-flag">
+                <span>${c.name}</span>
+            `;
+
+            // Auto-fill phone number field with code
+            const phoneInput = document.getElementById('reg-phone');
+            phoneInput.value = c.code + " ";
+            phoneInput.focus();
+
+            toggleCountryDropdown();
+            checkInput(2);
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            const wrap = e.target.closest('.country-select-wrap');
+            if (!wrap) {
+                const dropdown = document.getElementById('country-dropdown');
+                const trigger = document.querySelector('.country-trigger');
+                if (dropdown) dropdown.classList.remove('show');
+                if (trigger) trigger.classList.remove('open');
+            }
+        });
+
+        function checkInput(step) {
+            let isValid = false;
+            if (step === 1) {
+                const u = document.getElementById('reg-username').value;
+                const p = document.getElementById('reg-passkey').value;
+                isValid = u.length > 0 && p.length > 0;
+            } else if (step === 2) {
+                const phInput = document.getElementById('reg-phone').value.trim();
+                const codeLen = selectedCountry ? selectedCountry.code.length : 0;
+                isValid = selectedCountry !== null && phInput.length > codeLen;
+            } else if (step === 3) {
+                const code = document.getElementById('reg-code').value;
+                isValid = code.length > 0;
+            }
+
+            const btn = document.getElementById('reg-main-btn');
+            if (btn) {
+                btn.classList.toggle('btn-visible', isValid);
+                btn.innerText = (currentStep === 3) ? 'create' : 'Next';
+            }
+            updateProgress();
+        }
+
+        function handleMainAction() {
+            if (currentStep < 3) {
+                // Прячем кнопку мгновенно и форсированно
+                const btn = document.getElementById('reg-main-btn');
+                btn.classList.remove('btn-visible');
+                btn.style.visibility = 'hidden'; 
+                
+                nextStep(currentStep + 1);
+                
+                // Возвращаем штатные стили через паузу
+                setTimeout(() => { 
+                    btn.style.visibility = ''; 
+                }, 600);
+            } else {
+                alert('Account created (visual only)');
+            }
+        }
+
+        function nextStep(step) {
+            // Подчищаем кнопку еще раз перед переходом
+            document.getElementById('reg-main-btn').classList.remove('btn-visible');
+
+            const currentEl = document.querySelector('.registration-step.active');
+            if (currentEl) {
+                currentEl.classList.remove('active');
+            }
+
+            setTimeout(() => {
+                const nextEl = document.getElementById(`reg-step-${step}`);
+                if (nextEl) nextEl.classList.add('active');
+
+                const label = document.getElementById('reg-brand-label');
+                label.style.transition = 'opacity 0.5s';
+                label.style.opacity = '1';
+
+                if (step === 3) {
+                    document.getElementById('display-phone').innerText = document.getElementById('reg-phone').value;
+                }
+
+                currentStep = step;
+                checkInput(currentStep); // Проверка на новом шаге
+                updateProgress();
+            }, 400); 
+        }
+
+        function handleBack() {
+            if (currentStep > 1) {
+                nextStep(currentStep - 1);
+            } else {
+                closeModal('reg-modal');
+            }
+        }
+
+        function updateProgress() {
+            const bar = document.getElementById('reg-progress');
+            const totalSteps = 3;
+            let progress = ((currentStep - 1) / totalSteps) * 100;
+
+            if (currentStep === 1) {
+                const u = document.getElementById('reg-username').value ? 1 : 0;
+                const p = document.getElementById('reg-passkey').value ? 1 : 0;
+                progress += ((u + p) / (totalSteps * 2)) * 100;
+            } else if (currentStep === 2) {
+                const c = selectedCountry ? 1 : 0;
+                const phValue = document.getElementById('reg-phone').value.trim();
+                const phCodeLen = selectedCountry ? selectedCountry.code.length : 0;
+                const ph = (selectedCountry && phValue.length > phCodeLen) ? 1 : 0;
+                progress += ((c + ph) / (totalSteps * 2)) * 100;
+            } else if (currentStep === 3) {
+                const code = document.getElementById('reg-code').value ? 1 : 0;
+                progress += (code / totalSteps) * 100;
+            }
+            bar.style.width = progress + '%';
+        }
+
+        function resetSteps() {
+            currentStep = 1;
+            selectedCountry = null;
+            document.querySelectorAll('.registration-step').forEach(s => s.classList.remove('active'));
+            document.getElementById('reg-step-1').classList.add('active');
+            const label = document.getElementById('reg-brand-label');
+            label.style.display = 'block';
+            label.style.opacity = '1';
+            document.getElementById('reg-progress').style.width = '0%';
+            document.getElementById('selected-country').innerHTML = '<span>Select Country</span>';
+            const btn = document.getElementById('reg-main-btn');
+            if (btn) {
+                btn.classList.remove('btn-visible');
+                btn.innerText = 'Next';
+            }
+            document.querySelectorAll('#reg-modal input').forEach(input => input.value = '');
+        }
+
+        // Robust script to hide Spline watermark and logo
+        const hideSplineLogo = setInterval(() => {
+            const spline = document.querySelector('spline-viewer');
+            if (spline && spline.shadowRoot) {
+                // Potential targets for logo removal within Spline's internal structure
+                const selectors = [
+                    '#logo', '#logo-wrap', '.logo', 'a.logo', '#spline-logo',
+                    '#spline-watermark', '#logo-container', '#logo-link'
+                ];
+
+                selectors.forEach(selector => {
+                    const el = spline.shadowRoot.querySelector(selector);
+                    if (el) {
+                        el.style.display = 'none';
+                        el.style.visibility = 'hidden';
+                        el.style.opacity = '0';
+                        el.style.pointerEvents = 'none';
+                    }
+                });
+            }
+        }, 100);
+    </script>
+</body>
+
+</html>
