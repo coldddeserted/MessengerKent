@@ -1,7 +1,6 @@
 team\project\facade\impl\UserFacadeImpl.class
 team\project\StartApplication.class
 team\project\config\UserConsumer.class
-team\project\controller\Controller.class
 team\project\dto\request\UserChangePasswordRequest.class
 team\project\service\UserService.class
 team\project\entity\User.class

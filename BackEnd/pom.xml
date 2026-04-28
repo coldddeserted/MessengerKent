@@ -23,7 +23,7 @@
 
     <modules>
         <module>user-service</module>
-        <module>authentication</module>
+        <module>authentication-service</module>
         <module>common-dto</module>
     </modules>
 

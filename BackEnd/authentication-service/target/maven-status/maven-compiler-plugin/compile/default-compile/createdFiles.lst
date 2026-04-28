@@ -1,6 +1,6 @@
-team\project\Main.class
 team\project\config\AuthenticationConsumer.class
 team\project\controller\Controller.class
+team\project\StartApplication.class
 team\project\config\AuthenticationProducer.class
 team\project\dto\request\UserCreateRequest.class
 team\project\dto\request\UserUpdateRequest.class

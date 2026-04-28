@@ -5,7 +5,6 @@ C:\Users\dimon\IdeaProjects\MessengerKent\BackEnd\user-service\src\main\java\tea
 C:\Users\dimon\IdeaProjects\MessengerKent\BackEnd\user-service\src\main\java\team\project\dto\request\UserCreateRequest.java
 C:\Users\dimon\IdeaProjects\MessengerKent\BackEnd\user-service\src\main\java\team\project\dto\request\UserChangePasswordRequest.java
 C:\Users\dimon\IdeaProjects\MessengerKent\BackEnd\user-service\src\main\java\team\project\config\UserConsumer.java
-C:\Users\dimon\IdeaProjects\MessengerKent\BackEnd\user-service\src\main\java\team\project\controller\Controller.java
 C:\Users\dimon\IdeaProjects\MessengerKent\BackEnd\user-service\src\main\java\team\project\facade\UserFacade.java
 C:\Users\dimon\IdeaProjects\MessengerKent\BackEnd\user-service\src\main\java\team\project\config\UserProducer.java
 C:\Users\dimon\IdeaProjects\MessengerKent\BackEnd\user-service\src\main\java\team\project\facade\impl\UserFacadeImpl.java
