@@ -3,6 +3,7 @@ package team.project.config;
 import lombok.RequiredArgsConstructor;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.RequestBody;
 import team.project.dto.event.UserCreatedEvent;
 import team.project.dto.event.UserUpdatedEvent;
 

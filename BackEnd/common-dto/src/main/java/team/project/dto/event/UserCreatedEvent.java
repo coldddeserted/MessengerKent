@@ -8,6 +8,8 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class UserCreatedEvent {
+    private String firstName;
+
     private String username;
 
     private String email;

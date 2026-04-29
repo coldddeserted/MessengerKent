@@ -20,6 +20,7 @@ public class UserFacadeImpl implements UserFacade {
     @Override
     public void create(UserCreateRequest request) {
         User user = new User();
+        user.setFirstName(request.getFirstName());
         user.setUsername(request.getUsername());
         user.setEmail(request.getEmail());
         user.setPassword(request.getPassword());

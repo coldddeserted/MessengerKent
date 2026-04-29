@@ -1,11 +1,13 @@
 team\project\facade\impl\UserFacadeImpl.class
+team\project\controller\UserController.class
+team\project\config\SecurityConfig.class
+team\project\config\JwtTokenFilter.class
 team\project\StartApplication.class
 team\project\config\UserConsumer.class
 team\project\dto\request\UserChangePasswordRequest.class
 team\project\service\UserService.class
 team\project\entity\User.class
 team\project\facade\UserFacade.class
-team\project\config\UserProducer.class
 team\project\service\impl\UserServiceImpl.class
 team\project\dto\request\UserCreateRequest.class
 team\project\dto\request\UserUpdateRequest.class
